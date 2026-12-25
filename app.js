@@ -1,4 +1,3 @@
-
 const app=document.getElementById('app');const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let clients=['Demo Client 001'],disputes=[];
 const endpoint='https://nqplrluhuckhrcqmpkst.supabase.co',key='sb_publishable_rcSZ32BYUprv8RmUSlz7pA_zNK_AYPd';
 let session=null,busy=false,editing=null,profiles={};
@@ -236,3 +235,4 @@ document.addEventListener('click',e=>{
  try{Promise.resolve(permittedActions[m[1]](...args)).catch(()=>alert('Action failed. Please try again.'));}catch(e){alert('Action failed. Please try again.');}
 });
 login();
+

@@ -32,11 +32,14 @@ test('reject invalid file, weak passphrase and invalid object path',async()=>{
  assert.throws(()=>vaultObject60('a','../other.pdf'));
  assert.equal(vaultObject60('12345678-1234-1234-1234-123456789abc','experian-12345678-1234-1234-1234-123456789abc.ecv'),'12345678-1234-1234-1234-123456789abc/experian-12345678-1234-1234-1234-123456789abc.ecv');
 });
-test('UI includes the vault without changing practice navigation',()=>{
+test('staging app loads vault and never uses production endpoints',()=>{
  const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
  const app=fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8');
+ const api=fs.readFileSync(path.join(__dirname,'..','api','analyze.js'),'utf8');
  assert.ok(html.indexOf('/personal-vault.js')<html.indexOf('/app.js'));
- assert.ok(app.includes('personalVault60,addClient'));
  assert.ok(app.includes('data-action="personalVault60()"'));
- assert.ok(app.includes('data-action="documents()"'));
+ assert.ok(app.includes('https://kkydtltnhbyrqisoymgn.supabase.co'));
+ assert.ok(!app.includes('practice_records'));
+ assert.ok(!app.includes('nqplrluhuckhrcqmpkst'));
+ assert.ok(api.includes('403'));
 });

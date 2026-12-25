@@ -1,0 +1,3 @@
+# V6 isolated vault staging
+This branch is a synthetic-data test harness. It is not a full app or production release. Its frontend uses the specified staging Supabase publishable key; AI endpoint is disabled, existing practice features are absent. Never merge this staging-only branch into main. The production V6 foundation pull request remains independent.
+Use two staging test auth accounts with MFA and the activation procedure in docs/V6_SECURITY_READINESS.md. Do not upload real credit reports or share secret keys. Run node --test tests/vault.test.cjs. Verify actual browser, access-control, and deletion behavior before activation in production.
